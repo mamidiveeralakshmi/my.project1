@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050814;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgba(124, 58, 237, 0.22), transparent 60%),
+      radial-gradient(ellipse 65% 45% at 85% 10%, rgba(56, 189, 248, 0.12), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, rgba(88, 28, 135, 0.18), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Custom subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070c1e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.35);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.55);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[#0F1836]/60 backdrop-blur-xl border border-white/10 rounded-2xl shadow-glass;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-200 hover:border-violet-400/40 hover:bg-[#141F44]/70 hover:shadow-glow;
+  }
+
+  .glass-input {
+    @apply w-full bg-[#090F24]/80 border border-white/15 rounded-xl px-4 py-2.5 text-slate-100 placeholder-slate-400/70
+           focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-violet-400/60 transition;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white
+           bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600
+           hover:from-violet-500 hover:via-purple-500 hover:to-indigo-500
+           shadow-lg shadow-violet-900/40 transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100
+           bg-white/5 border border-white/15 hover:bg-white/10 hover:border-white/25 transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .badge-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium border;
+  }
+}
+
+/* ==========================================================================
+ * Print / PDF Export Styles (@media print)
+ * Supports clean PDF export for Plan, SWOT, Pitch Deck, and Financials
+ * ========================================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .glass-card,
+  .glass-card-hover {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-slide {
+    break-after: page;
+    page-break-after: always;
+    border: 1px solid #cbd5e1 !important;
+    padding: 24px !important;
+    margin-bottom: 16px !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-text-dark {
+    color: #0f172a !important;
+  }
+}

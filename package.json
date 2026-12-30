@@ -1,0 +1,27 @@
+{
+  "name": "pitchcraft-ai",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PitchCraft AI — From One Idea to a Powerful Business Plan.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"magenta,cyan\" \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=client",
+    "start": "npm run start --workspace=server",
+    "migrate": "node scripts/migrate.js",
+    "migrate:verify": "node scripts/migrate.js --verify"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "dotenv": "^16.4.7",
+    "pg": "^8.13.3"
+  }
+}
